@@ -5,12 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off Air – Privacy Policy</title>
 <link rel="stylesheet" href="style.css">
+<script>
+// Someone who reads Spanish or Japanese gets the page in that language, and
+// a Norwegian the Norwegian part. An address with a # is left as it is.
+// Nothing is stored, and nothing is sent.
+if (!location.hash) {
+  const language = navigator.language.slice(0, 2);
+  if (language === "es" || language === "ja") {
+    location.replace("privacy-" + language + ".html");
+  } else if (["nb", "nn", "no"].includes(language)) {
+    location.replace("#norsk");
+  }
+}
+</script>
 </head>
 <body>
 <main>
-<nav><a href="index.html">Off Air</a><a href="support.html">Support</a><a href="#norsk">Norsk</a></nav>
+<nav><a href="index.html">Off Air</a><a href="support.html#english">Support</a><a href="#norsk" lang="nb">Norsk</a><a href="privacy-es.html" lang="es">Español</a><a href="privacy-ja.html" lang="ja">日本語</a></nav>
 
-<h1>Privacy Policy for Off Air</h1>
+<h1 id="english">Privacy Policy for Off Air</h1>
 <p class="soft">Last updated: 9 December 2026</p>
 <p>Off Air is made by an independent developer in Norway. Contact: <a href="mailto:youssefelm@icloud.com">youssefelm@icloud.com</a>.</p>
 <p class="short"><strong>In short:</strong> Off Air does everything on your own devices: your iPhone, your Apple Watch and your Mac. I receive nothing you record, write or do in the app, and I could not get it if I wanted to.</p>
